@@ -1,8 +1,8 @@
 {
   "name": "opencode-openai-compatible-settings",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Configure an OpenAI-compatible endpoint from Settings: enter base URL and API key, discover models, test the connection, and save the provider to OpenCode config.",
+  "description": "Manage multiple OpenAI-compatible services from Settings and optionally poll (round-robin) across them through a loopback gateway provider.",
   "exports": {
     ".": "./src/index.ts",
     "./rpc": "./src/rpc.ts",
@@ -10,18 +10,32 @@
   },
   "files": [
     "src",
-    "gui"
+    "gui",
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "opencode-plugin",
     "opencode",
     "openai-compatible",
     "provider",
-    "models"
+    "models",
+    "multi-provider",
+    "round-robin",
+    "load-balancing",
+    "polling"
   ],
   "license": "MIT",
   "engines": {
     "opencode": ">=2.0.0"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
   },
   "dependencies": {
     "jsonc-parser": "^3.3.1"

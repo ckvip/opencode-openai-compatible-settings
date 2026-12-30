@@ -1,6 +1,6 @@
 id = "openai-compatible"
 name = "OpenAI Compatible"
-version = "0.1.0"
+version = "0.2.0"
 contract = "1.20"
-description = "Configure an OpenAI-compatible endpoint: discover models, test the connection, and save it to OpenCode"
+description = "Manage multiple OpenAI-compatible services (discover models, test, enable/disable) and optionally poll round-robin across them via a loopback gateway provider"
 capabilities = ["server-rpc"]

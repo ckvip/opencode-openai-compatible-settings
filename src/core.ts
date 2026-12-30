@@ -352,6 +352,22 @@ export function upsertProvider(text: string, providerID: string, entry: Provider
   return applyEdits(out, modify(out, ["providers", providerID], entry, { formattingOptions }))
 }
 
+function canonicalJSON(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map((item) => canonicalJSON(item)).join(",")}]`
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>
+    const keys = Object.keys(record)
+      .filter((key) => record[key] !== undefined)
+      .sort()
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJSON(record[key])}`).join(",")}}`
+  }
+  return JSON.stringify(value ?? null)
+}
+
+export function providerEntryEquals(a: unknown, b: unknown): boolean {
+  return canonicalJSON(a) === canonicalJSON(b)
+}
+
 export function removeProvider(text: string, providerID: string): { text: string; removed: boolean } {
   if (!text.trim()) return { text, removed: false }
   const parsed = parseConfigRoot(text) as { providers?: Record<string, unknown> }
