@@ -1,0 +1,37 @@
+{
+  "name": "opencode-openai-compatible-settings",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Configure an OpenAI-compatible endpoint from Settings: enter base URL and API key, discover models, test the connection, and save the provider to OpenCode config.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./rpc": "./src/rpc.ts",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "src",
+    "gui"
+  ],
+  "keywords": [
+    "opencode-plugin",
+    "opencode",
+    "openai-compatible",
+    "provider",
+    "models"
+  ],
+  "license": "MIT",
+  "engines": {
+    "opencode": ">=2.0.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ckvip/opencode-openai-compatible-settings.git"
+  },
+  "homepage": "https://github.com/ckvip/opencode-openai-compatible-settings#readme",
+  "bugs": {
+    "url": "https://github.com/ckvip/opencode-openai-compatible-settings/issues"
+  }
+}
